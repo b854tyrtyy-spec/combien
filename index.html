@@ -647,6 +647,93 @@ body:has(#shopDialog[open]){overflow:hidden}
  #work .simple label:has(select){grid-column:auto}
  #work .simple label:has(select:only-child):last-child:nth-child(odd),#work .simple label[id="boxv20_3"],#work .simple label[id="boxv40_3"],#work .simple label[id="boxv41_3"]{grid-column:1/-1}
 }
+.facOpts{border:0;border-top:1px solid var(--line);min-width:0;margin:22px 0 0;padding:12px 0 0}
+.facOpts legend{font-weight:700;padding-right:14px}
+#work .facOpts .pick{font-size:16px;min-height:62px;padding:12px}
+#work .facGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#facLaw,#facExtra,#facDims{padding:18px;border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--soft);line-height:1.5}
+#facLaw{border-left:5px solid var(--accent)}
+#facLaw a,#facHyp a{color:var(--blue);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+#facExtra p,#facHyp p{margin:8px 0}
+.facAdd{display:flex;flex-wrap:wrap;gap:8px}
+.facAdd button{font-size:15px;min-height:44px;padding:10px 12px}
+.facAdd [aria-pressed=true]{background:var(--accent);color:var(--brand)}
+#facTable [role=row]{display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;border-top:1px solid var(--line);padding:16px 0;gap:12px;overflow-wrap:anywhere}
+#facDims .fields{grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
+.facMobile{display:none}
+#facDims button{min-height:44px}
+#lines .facRemark{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:6px}
+#lines .facService{color:var(--blue);font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+#lines input[data-qty]:placeholder-shown{border-color:var(--aging,var(--muted))}
+@media(max-width:850px){#work .facGrid,.facOpts .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ #facTable [role=row]{grid-template-columns:1fr;gap:5px}
+ #facTable [role=row]:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .facMobile{display:inline}
+ #work .facGrid label{grid-column:auto}
+ #work .facGrid label:nth-child(3),#work .facGrid label:last-child{grid-column:1/-1}
+ #facDims .fields,.facOpts .choices{grid-template-columns:1fr}
+ #facLaw,#facDims,#facExtra{padding:13px;font-size:15px}
+}
+@media(max-width:380px){#work .facGrid{grid-template-columns:1fr}}
+@media print{#facLaw,#facExtra,.facOpts,#facDims{display:none!important}}
+.quantityTools{display:flex;align-items:end;flex-wrap:wrap;gap:12px 18px;margin:22px 0 12px;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.quantityTools label{display:grid;grid-template-columns:auto 102px;align-items:center;font-weight:650;gap:12px}
+.quantityTools button,.quantityTools select,#resetDialog button{min-height:46px;font-size:16px}
+#resetQty{margin-left:auto;background:var(--card)}
+#resetQty:disabled{color:var(--muted);border-color:var(--line);cursor:default}
+#marginHelp{width:100%;font-size:14px;line-height:1.45}
+#resetDialog h2{margin:0 0 14px;font-size:26px}
+#resetDialog p{line-height:1.5}
+#resetDialog form{display:flex;flex-wrap:wrap;gap:10px;justify-content:end}
+.qSteps{display:grid;grid-template-columns:46px minmax(75px,1fr) 46px;gap:5px;align-items:center}
+.qSteps button{padding:0;display:grid;place-items:center;min-height:46px;width:46px;font-size:25px;line-height:1;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.qSteps button:active,.qSteps button:hover{background:var(--accent);color:var(--brand)}
+#lines .qSteps input,#extras .qSteps input{padding:5px 2px;text-align:center;font-size:19px;font-weight:700;min-height:46px;letter-spacing:-.02em}
+#lines .qBase{color:var(--muted);margin:7px 0 0}
+.qMeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin:8px 0}
+.qTag{background:var(--accent);color:var(--brand);font-weight:700;font-size:13px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;padding:4px 7px}
+#lines .qMeta small{margin:0;font-size:13px}
+#lines .manual button{padding:6px 9px;font-size:14px;min-height:44px}
+#lines .qNote:not(:empty){font-weight:600;margin-top:6px;color:var(--success)}
+#lines .qNote[data-short=true]{color:var(--orange)}
+#lines .qNote:empty{margin:0}
+@media screen and (min-width:741px){
+ table:has(#lines){table-layout:fixed}
+ table:has(#lines) th:nth-child(2){width:clamp(194px,21vw,239px)}
+ table:has(#lines) th:nth-child(3){width:13%}
+ table:has(#lines) th:nth-child(4){width:16%}
+ table:has(#lines) th:nth-child(5){width:14%}
+ table:has(#lines) th:last-child{width:50px}
+ table:has(#lines) td{overflow-wrap:anywhere;vertical-align:top;padding-top:16px;padding-bottom:16px}
+ #lines td:nth-child(2),#extras td:nth-child(2){width:auto}
+}
+@media screen and (max-width:740px){
+ .quantityTools{display:grid;grid-template-columns:minmax(0,1fr);padding:12px}
+ .quantityTools label{grid-template-columns:1fr 84px;font-size:15px;gap:5px}
+ #resetQty{margin:0;font-size:15px;padding-inline:5px}
+ #lines tr,#extras tr{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #lines tr td:nth-child(2),#extras tr td:nth-child(2){grid-column:1/-1}
+ #lines td:nth-child(3),#extras td:nth-child(3){grid-column:1/-1}
+ #lines tr td:last-child,#extras tr td:last-child{right:7px;top:8px}
+ #lines .qSteps input,#extras .qSteps input{font-size:22px;min-height:50px}
+ .qSteps{grid-template-columns:50px minmax(70px,1fr) 50px;gap:8px}
+ .qSteps button{width:50px;height:50px}
+}
+@media print{.quantityTools,#resetDialog,.qMeta,.qNote,.qBase,.manual{display:none!important}.qSteps{display:block}#lines .qSteps input,#extras .qSteps input{font-size:inherit}}
+@media screen and (min-width:741px) and (max-width:980px){
+ table:has(#lines),#lines,#extras{display:block}
+ table:has(#lines) thead{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
+ #lines tr,#extras tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:14px;padding:18px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+ #lines tr td:nth-child(n),#extras tr td:nth-child(n){display:block;width:auto;border:0;text-align:left;padding:0;max-width:none;min-width:0}
+ #lines tr td:first-child,#extras tr td:first-child{grid-column:1/3;min-height:46px}
+ #lines tr td:nth-child(2),#extras tr td:nth-child(2){grid-column:1;grid-row:2/4}
+ #lines tr td:nth-child(3),#extras tr td:nth-child(3){grid-column:3;grid-row:1;margin-right:45px}
+ #lines tr td:nth-child(4),#extras tr td:nth-child(4){grid-column:2;grid-row:2}
+ #lines tr td:nth-child(5),#extras tr td:nth-child(5){grid-column:3;grid-row:2}
+ #lines tr td:last-child,#extras tr td:last-child{position:absolute;top:10px;right:9px}
+ table:has(#lines) td[data-label]:before{display:block;content:attr(data-label);font-size:14px;color:var(--muted);margin-bottom:4px}
+}
 </style>
 <script>/** @license
  *
@@ -1596,14 +1683,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <section id="hypotheses" hidden>
 <button id="backHyp">← Retour</button>
 <h1 tabindex="-1" id="hypTitle">Hypothèses de calcul</h1>
-<p class="note">Lecture seule · À vérifier par un professionnel avant toute commande. Ces estimations ne dimensionnent aucune structure. Les mesures préremplies sont des exemples.</p>
+<p class="note">À vérifier par un professionnel avant toute commande. Ces estimations ne dimensionnent aucune structure. Les mesures préremplies sont des exemples. Les quantités sont indicatives et corrigeables dans le devis. La marge de sécurité majore les quantités automatiques puis les arrondit à l’unité supérieure. Les corrections sont conservées par produit et format dans cet onglet. Le surplus reste mesuré par rapport au besoin initial.</p>
 <section class="panel"><h3>Gros œuvre</h3>
 <p>Semelle et dalle · Volume géométrique majoré de 5 %. Béton arrondi au dixième de m³ supérieur par ouvrage ou, si compatible, sur une livraison commune. Par m³ sur place, exemple de 10 sacs de ciment de 35 kg, 0,5 m³ de sable, 0,8 m³ de gravillons et 170 L d’eau. Densité indicative des granulats en vrac à la tonne de 1,6 t/m³.</p>
 <p>Dalle · Hérisson de 15 cm si retenu, majoré de 15 %, arrondi au dixième de m³ supérieur. Film de 150 µm, surface majorée de 15 % et arrondie au m² supérieur.</p>
 <p>Mur · Poteaux coffrés de 25 × 20 cm sur toute la hauteur. Leur largeur de 25 cm est déduite avant de soustraire les ouvertures. 10 blocs par m². Un U tous les 50 cm entre poteaux remplace un bloc. Arrondi des U avant la marge de 5 % sur chaque type. Aucun bloc spécial ajouté. Mortier de 30 ou 50 kg/m² pour les blocs de 10 ou 20 cm, sacs de 35 kg.</p>
 <p>Quantités à ajouter selon le plan ou la fiche produit en lignes libres · armatures, cadres, treillis, béton du chaînage et mortier des blocs de 15 cm. Aucune section intérieure de U supposée.</p></section>
 <section class="panel"><h3>Peinture intérieure</h3><p>Murs · Périmètre de la pièce × hauteur, moins les ouvertures. Plafond · Longueur × largeur. Deux couches à 10 m²/L, une sous-couche facultative à 9 m²/L. Marge de 10 % et arrondi au pot supérieur par produit. Pots de 2,5 L par défaut.</p></section>
-<section class="panel"><h3>Ravalement</h3><p>Surface nette hors ouvertures. Exemple sur maçonnerie · 25 kg/m² d’enduit en sacs de 25 kg, épaisseur comprise dans la consommation du produit. Autre finition · deux couches à 8 m²/L en pots de 16 L. Nettoyage et échafaudage chiffrés chacun au forfait si retenus.</p></section>
+<section class="panel" id="facHyp"><h3>Ravalement</h3><button type="button" class="back" onclick="$('backHyp').click()">← Retour</button>
+<p>Les valeurs sont indicatives. Les liens ouvrent les fiches uniquement sur demande.</p>
+<form id="facDims"><strong>Dimensions moyennes d’une ouverture</strong>
+<p>Facultatif. Indiquez la largeur et la hauteur moyennes de toutes les portes et fenêtres du chantier. Laissez les deux champs vides pour estimer des ouvertures carrées.</p>
+<div class="fields"><label>Largeur moyenne (m)<input id="facW" inputmode="decimal" maxlength="10" placeholder="Automatique"></label>
+<label>Hauteur moyenne (m)<input id="facH" inputmode="decimal" maxlength="10" placeholder="Automatique"></label></div>
+<button class="primary">Appliquer au devis</button> <span id="facMsg" role="status"></span></form>
+<div role="table" aria-label="Hypothèses de ravalement" id="facTable"><div role="row"><strong role="columnheader">Poste</strong><strong role="columnheader">Hypothèse</strong><strong role="columnheader">Source</strong><strong role="columnheader">Validé par un professionnel</strong></div><div role="row"><strong role="cell">Nettoyage</strong><span role="cell">Surface nette. Anti-mousse à 7 m²/L, bidons de 5 ou 20 L. Adapter la méthode au support.</span><span role="cell"><a href="https://fra.sika.com/fr/bricolage/famille-produits/nettoyage-protection/nettoyage-traitement/sikagard-120-stopvert.html" target="_blank" rel="noopener noreferrer">Sika</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Réparations</strong><span role="cell">Aucune longueur présumée. Rebouchage à 1 kg/m²/mm, sacs de 2 à 25 kg. Souple à 1,4 kg par litre de vide, cartouches de 310 ml. Bande de 33 cm × 50 m, recouvrement de 10 cm. Quantités à saisir après diagnostic.</span><span role="cell"><a href="https://toupret.com/fr/enduit-professionnels/produit/enduits-exterieurs/mur-ex-rebouchage-et-reparation" target="_blank" rel="noopener noreferrer">MUR EX</a> <a href="https://bo.toupret.com/storage/media/shares/FT_TOUPRET_FIBACRYL_FR.pdf" target="_blank" rel="noopener noreferrer">Fibacryl</a> <a href="https://www.parexlanko.com/produits/sheet/toile-de-verre-tv33" target="_blank" rel="noopener noreferrer">TV33</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Enduit</strong><span role="cell">Maçonnerie compatible, repère de 15 mm. Taloché à 25 kg/m², gratté à 28 kg/m², sacs de 25 kg. Épaisseur déjà comprise. Vérifier la compatibilité en rénovation.</span><span role="cell"><a href="https://www.fr.weber/en/media/58786#page=139" target="_blank" rel="noopener noreferrer">Weber p. 139</a> <a href="https://www.fr.weber/enduits-mineraux-epais-pour-le-bati-neuf" target="_blank" rel="noopener noreferrer">Épaisseurs</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Accrochage</strong><span role="cell">Sur béton lisse uniquement, 300 g/m² avant dilution, seaux de 5 ou 20 kg. Ajuster aussi les sacs d’enduit si le support change.</span><span role="cell"><a href="https://www.fr.weber/en/media/58786#page=134" target="_blank" rel="noopener noreferrer">Weber p. 134</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Peinture</strong><span role="cell">Deux couches à 8 m²/L chacune, pots de 1, 5 ou 10 L. Fixateur si nécessaire à 7 m²/L, bidons de 5 ou 20 L. Ne pas doubler une impression.</span><span role="cell"><a href="https://www.tollens.com/download/fiche_technique/TBA_COFACA/1/Couleurs%2BFa%25C3%25A7ade-fiche_technique.pdf" target="_blank" rel="noopener noreferrer">Tollens</a> <a href="https://www.zolpan.fr/catalogue-produits/peintures/facade-et-ite/impressions/zolpafix-100" target="_blank" rel="noopener noreferrer">Zolpan</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Profilés</strong><span role="cell">Angles × hauteur. Départ et arrêt sur toute la longueur. Larmiers sur la largeur cumulée des ouvertures. Barres de 2,50 ou 3 m selon référence. Vérifier les coupes et la compatibilité. Fractionnement en mètres selon le plan.</span><span role="cell"><a href="https://www2.protektor.de/fr/produits/1013-corniere-dangle-pour-enduit-exterieur/" target="_blank" rel="noopener noreferrer">Angle</a> <a href="https://www2.protektor.de/fr/produits/1225-profile-de-soubassement-pour-enduit-exterieur/" target="_blank" rel="noopener noreferrer">Départ</a> <a href="https://www2.protektor.de/fr/produits/1222-profile-darret-pour-enduit-exterieur/" target="_blank" rel="noopener noreferrer">Arrêt</a> <a href="https://www.lorraine-profiles.com/produits/6490-6492/" target="_blank" rel="noopener noreferrer">Larmier</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Marges</strong><span role="cell">Peinture +10 %, profilés +5 %. Arrondi au conditionnement supérieur par référence.</span><span role="cell">Convention du projet</span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Protections</strong><span role="cell">Sol sur une largeur de 3 m. Film des ouvertures compté à part. Rouleaux de 75 m². Ruban sur quatre côtés par ouverture, rouleaux de 50 m.</span><span role="cell"><a href="https://www.outilparfait.com/fr/produits/bache/bache-de-protection-en-rouleau-epaisse-80-m-2047" target="_blank" rel="noopener noreferrer">Bâche</a> <a href="https://www.outilparfait.com/fr/produits/adhesifs/masquage-ligne-parfaite-2805" target="_blank" rel="noopener noreferrer">Ruban</a></span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Échafaudage</strong><span role="cell">Longueur × (hauteur + 1 m), sans déduire les ouvertures. Majoration commerciale du projet, aucune valeur de dimensionnement. Prix pour la durée du chantier ou forfait à adapter.</span><span role="cell"><a href="https://www.kiloutou.fr/location/echafaudage-fixe-aluminium-facade-remorque-remech/" target="_blank" rel="noopener noreferrer">Location</a> Convention du projet</span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Prestations</strong><span role="cell">Surfaces nettes, fissures en mètres relevés et profilés sur longueur théorique hors marge. Retirer un achat ne supprime pas sa pose.</span><span role="cell">Convention du projet</span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div><div role="row"><strong role="cell">Ouvertures</strong><span role="cell">Sans relevé, chaque côté est estimé par la racine carrée de la surface totale des ouvertures divisée par leur nombre. Approximation à vérifier, sans incidence sur la surface nette.</span><span role="cell">Modèle géométrique</span><span role="cell"><span class="facMobile">Validé par un professionnel · </span>Non</span></div></div></section>
 <section class="panel"><h3>Carrelage</h3><p>Surface nette majorée de 5 % en pose droite ou 10 % en diagonale pour les carreaux à la pièce. Colle sur la surface nette à 6 kg/m², sacs de 25 kg. Joint en sacs de 5 kg · consommation en kg/m² égale à 2 × 9 × 3 × 1,6 divisé par le côté du carreau en mm. Épaisseur de 9 mm et joint de 3 mm à confirmer.</p></section>
 <section class="panel"><h3>Plâtrerie et isolation</h3><p>Par face nette · BA13 de 3 m², 15 vis, 1,735 m de bande, 0,175 kg de poudre et 0,225 kg de pâte par m². Bande de 150 m, enduits de 25 kg. Isolant compté une seule fois, en m².</p><p>Deux longueurs de rails en barres de 3 m. Un montant tous les 60 cm, arrondi au-dessus, plus un en extrémité. Montants exclus au-delà de 2,50 m. Profilés de 48 mm sans isolant ou avec 45 mm, sinon 70 ou 90 mm selon l’isolant. Estimation sans renforts, retours ni découpes. Vérifiez le système complet, particulièrement en doublage.</p></section>
 <p>Les besoins communs aux deux parois sont regroupés avant arrondi. Les quantités corrigées restent fixes par format jusqu’au retour au calcul.</p>
@@ -1640,6 +1734,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <div id="work" hidden>
 <button class="back" onclick="location.hash='accueil'">← Toutes les catégories</button>
 <h1 id="category" tabindex="-1"></h1>
+<aside id="facLaw" hidden><strong>Avant de commencer les travaux</strong><br>Un changement d’aspect peut nécessiter une déclaration préalable. Selon le bâtiment, refaire l’enduit ou le parement sur au moins 50 % d’une paroi hors ouvertures peut imposer une isolation. À vérifier auprès de votre mairie. L’isolation extérieure est exclue du devis.<br><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F36779" target="_blank" rel="noopener noreferrer">Urbanisme</a><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33682" target="_blank" rel="noopener noreferrer">Isolation</a></aside>
 <h2><span class="number">1</span>Quels travaux ?</h2>
 <div class="choices" id="choices" role="group"></div>
 <button id="mix"></button><div class="choices" id="other" role="group" hidden></div>
@@ -1650,7 +1745,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <h2 id="invoice" tabindex="-1"><span class="number">3</span>Votre devis</h2>
 <p id="demoPlan" class="note" hidden>Plan fictif chargé. Vérifiez les quantités du plan après chaque changement de mesures.</p>
 <div id="buy" class="panel fields"></div><p id="warning" class="note" role="status"></p>
-<div class="shopline"><label>Magasin du devis<select id="chosenShop"></select></label><button onclick="location.hash='prix'">Gérer mes prix</button></div><p class="notice muted"></p><p>Modifier un prix HT l’enregistre pour ce magasin et ce format. Effacez-le pour revenir au tarif public.</p><div id="missing" role="status"></div>
+<div class="shopline"><label>Magasin du devis<select id="chosenShop"></select></label><button onclick="location.hash='prix'">Gérer mes prix</button></div><p class="notice muted"></p><p id="facPriceHint">Modifier un prix HT l’enregistre pour ce magasin et ce format. Effacez-le pour revenir au tarif public.</p><div id="missing" role="status"></div>
 <div class="panel">
 <section class="identity" aria-label="Personnalisation du devis">
 <div class="uploadBlock">
@@ -1688,7 +1783,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <label>Rail R48 · barres de 3 m<input data-item="rail" inputmode="numeric" pattern="[0-9]+" maxlength="7" placeholder="0"></label>
 <label>Montant M48 · barres de 2,50 m<input data-item="mont" inputmode="numeric" pattern="[0-9]+" maxlength="7" placeholder="0"></label>
 </div></details>
-<p id="noMaterials" hidden>Aucun matériau dans ce devis</p>
+<div id="facExtra" hidden></div><p id="noMaterials" hidden>Aucun matériau dans ce devis</p>
+<div class="quantityTools">
+<label>Marge de sécurité<select id="marginChoice" aria-describedby="marginHelp"><option value="0">0 %</option><option value="5">5 %</option><option value="10">10 %</option><option value="15">15 %</option></select></label>
+<button type="button" id="resetQty" disabled>Tout remettre au calcul<span id="qCount"></span></button>
+<small class="muted" id="marginHelp" role="status"></small>
+</div>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDesc"><h2 id="resetTitle">Tout remettre au calcul ?</h2><p id="resetDesc"></p>
+<form method="dialog"><button autofocus>Annuler</button><button type="button" id="applyReset" class="primary">Remettre au calcul</button></form></dialog>
 <table aria-label="Détail du devis"><thead><tr><th>Désignation</th><th>À commander</th><th>Format</th><th>Prix unitaire HT</th><th>Total HT</th><th></th></tr></thead><tbody id="lines"></tbody><tbody id="extras"></tbody></table>
 <details id="removedBox" hidden>
 <summary id="removedTitle">Lignes retirées (0)</summary>
@@ -1776,14 +1878,14 @@ const groups=[
  ['Sacs de mortier selon la fiche','',true],['Autres blocs spéciaux posés',0,true]]},
  {Murs:[['Longueur de la pièce (m)',4],['Largeur (m)',3],['Hauteur (m)',2.5],['Ouvertures (m²)',3.5]],
  Plafond:[['Longueur (m)',4],['Largeur (m)',3]]},
- {Façade:[['Longueur totale (m)',10],['Hauteur (m)',3],['Ouvertures (m²)',0],['Finition',0,[0,1],null,['Enduit','Peinture de façade']],oui('Nettoyage'),oui('Échafaudage')]},
+ {Façade:[['Longueur totale (m)',10],['Hauteur (m)',3],['Ouvertures (m²)',0],['Fenêtres et portes',0,true],['Angles saillants',0,true],['Finition',0,[0,1,2],null,['Enduit taloché','Enduit gratté','Peinture de façade']]]},
  {Pièce:[['Longueur (m)',4],['Largeur (m)',3],['Surface à exclure (m²)',0],['Format du carreau',60,[30,45,60],null,'# × # cm'],['Pose',0,[0,1],null,['Droite','Diagonale']]]},
  {Cloison:paroi(2),Doublage:paroi(1)}
 ];
 const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:6}), money=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'}), decimal=n=>String(n).replace('.',','), num=s=>Math.max(0,Number(String(s).replace(',','.'))||0);
 const round=n=>Math.round((n+1e-9)*100)/100, up=(n,step=1)=>Math.ceil(n/step-1e-10)*step;
 const numeric=(integer=false)=>integer?'inputmode="numeric" pattern="[0-9]+" maxlength="7" required':'inputmode="decimal" pattern="([0-9]+([,.][0-9]*)?|[,.][0-9]+)" maxlength="12" required';
-const sessions=groups.map((g,i)=>({selected:new Set(),values:Object.values(g).map(a=>a.map(f=>decimal(f[1]))),overrides:{},supp:{},formats:{},density:{},removed:new Map(),available:new Map(),nextFree:2,free:[{order:1,label:'Main-d’œuvre',qty:'1',unit:'forfait',price:'0'}],supplier:null,mix:false,mode:0,prime0:1,prime1:1,same:0,pot:2.5,example:false}));
+const sessions=groups.map((g,i)=>({selected:new Set(),values:Object.values(g).map(a=>a.map(f=>decimal(f[1]))),overrides:{},margin:0,supp:{},formats:{},density:{},removed:new Map(),available:new Map(),nextFree:2,free:[{order:1,label:'Main-d’œuvre',qty:'1',unit:'forfait',price:'0'}],supplier:null,mix:false,mode:0,prime0:1,prime1:1,same:0,pot:2.5,example:false}));
 let cat,state,tasks,materials=[],rows=[],totals,warnings=[];
 const keys=g=>Object.keys(groups[g]);
 const included=()=>state.mix?[cat,1-cat]:[cat];
@@ -1796,7 +1898,13 @@ function route(){
  if(hypo){
  $('home').hidden=$('work').hidden=$('book').hidden=$('bar').hidden=true;
  $('backHyp').onclick=()=>location.hash=last;
- $('hypTitle').focus();scrollTo(0,0);return;
+ $('hypTitle').focus();scrollTo(0,0);
+ if(last==='ravalement'){
+ $('facHyp').scrollIntoView();
+ $('facHyp').querySelector('h3').setAttribute('tabindex','-1');
+ $('facHyp').querySelector('h3').focus({preventScroll:true});
+ }
+ return;
  }
  const returning=!$('book').hidden&&state;
  cat=routes.indexOf(location.hash.slice(1));
@@ -1817,6 +1925,8 @@ function route(){
  if(returning&&cat>=0&&!$('rest').hidden){$('invoice').focus({preventScroll:true});$('invoice').scrollIntoView()}else scrollTo(0,0);
 }
 function choices(){
+ $('facLaw').hidden=cat!==2;
+ $('facPriceHint').textContent=cat===2?'Les prix des fournitures sont enregistrés pour ce magasin et ce format. Les tarifs des prestations restent dans ce devis uniquement.':'Modifier un prix HT l’enregistre pour ce magasin et ce format. Effacez-le pour revenir au tarif public.';
  $('category').textContent=state.mix?'Gros œuvre et peinture':names[cat];
  $('mix').hidden=cat>1; $('mix').textContent=state.mix?'Retirer la catégorie « '+names[1-cat]+' »':'+ Ajouter « '+names[1-cat]+' » au devis';
  $('other').hidden=!state.mix;
@@ -1841,7 +1951,7 @@ groups.forEach((g,k)=>Object.values(g).forEach((a,i)=>{
 function field(g,i,j){
  const [label,,opts,,format]=Object.values(groups[g])[i][j], k='v'+g+i+'_'+j;
  const help=label.startsWith('Ouvertures')?'Additionnez les surfaces des portes et fenêtres.':({
- v00_0:'Additionnez les longueurs de toutes les semelles.',v02_0:'Additionnez tous les murs, poteaux inclus.',v02_4:'Comptez les poteaux prévus au plan.',v01_3:'Couche de pierres sous la dalle.',v20_0:'Additionnez les longueurs des murs de même hauteur.',v30_2:'Indiquez 0 si toute la pièce est carrelée.',v40_3:'Comptez les côtés à couvrir de plaques.',v41_3:'Comptez les côtés à couvrir de plaques.'
+ v00_0:'Additionnez les longueurs de toutes les semelles.',v02_0:'Additionnez tous les murs, poteaux inclus.',v02_4:'Comptez les poteaux prévus au plan.',v01_3:'Couche de pierres sous la dalle.',v20_0:'Additionnez les façades de même hauteur.',v20_3:'Comptez toutes les portes et fenêtres.',v20_4:'Comptez les angles qui ressortent du mur.',v30_2:'Indiquez 0 si toute la pièce est carrelée.',v40_3:'Comptez les côtés à couvrir de plaques.',v41_3:'Comptez les côtés à couvrir de plaques.'
  })[k];
  const attr=`id="${k}" data-g="${g}" data-i="${i}" data-j="${j}"`+(help?' aria-describedby="help'+k+'"':'');
  const html=Array.isArray(opts)?`<select ${attr}>${opts.map(v=>`<option value="${v}">${typeof format==='object'&&format?format[v]:format?format.replaceAll('#',v):v}</option>`).join('')}</select>`:
@@ -1854,7 +1964,7 @@ function setting(id,title,opts){
 function show(){
  const empty=!chosen().length;
  $('hint').hidden=!empty;$('rest').hidden=$('bar').hidden=empty;
- document.querySelectorAll('.pick input').forEach(el=>{
+ document.querySelectorAll('.pick input[data-group]').forEach(el=>{
  const g=+el.dataset.group,s=sessions[g].selected,i=+el.value;
  el.checked=i===keys(g).length?s.size===i:s.has(i);
  });
@@ -1863,7 +1973,7 @@ function show(){
  if(!active(g))continue;
  keys(g).forEach((t,i)=>{
  if(!sessions[g].selected.has(i))return;
- html+=`<section class="panel"><h3>${t}</h3><div class="fields simple">${visible[g][i].map(j=>field(g,i,j)).join('')}${g===1?setting('prime'+i,'Sous-couche '+(i?'au plafond':'sur les murs'),[[1,'Oui'],[0,'Non']]):''}</div><div class="reading" id="r${g}${i}"></div></section>`;
+ html+=`<section class="panel"><h3>${t}</h3><div class="fields simple${g===2?' facGrid':''}">${visible[g][i].map(j=>field(g,i,j)).join('')}${g===1?setting('prime'+i,'Sous-couche '+(i?'au plafond':'sur les murs'),[[1,'Oui'],[0,'Non']]):''}</div>${g===2?facChoices():''}<div class="reading" id="r${g}${i}"></div></section>`;
  });
  if(g===1){
  buy+=setting('pot','Format des pots',[[1,'1 L'],[2.5,'2,5 L'],[5,'5 L'],[10,'10 L'],[15,'15 L']])+setting('same','Peinture de finition',[[0,'Produits séparés'],[1,'Même produit et teinte']]);
@@ -1873,13 +1983,14 @@ function show(){
  $('buy').innerHTML=buy;$('buy').hidden=!buy;
  $('measures').innerHTML=html;
  $('measures').querySelectorAll('[data-g]').forEach(el=>{const {g,i,j}=el.dataset;el.value=sessions[g].values[i][j]});
- $('plaster').hidden=cat===4;
- $('plaster').querySelectorAll('input').forEach(el=>el.disabled=cat===4);
+ $('plaster').hidden=cat===4||cat===2;
+ $('plaster').querySelectorAll('input').forEach(el=>el.disabled=cat===4||cat===2);
  freeRows();calculate();
 }
 $('buy').oninput=$('measures').oninput=e=>{
  const el=e.target,{g,i,j,option}=el.dataset;
- if(option)state[option]=+el.value;
+ if(el.dataset.fopt){fac.options[el.checked?'add':'delete'](el.dataset.fopt)}
+ else if(option)state[option]=+el.value;
  else if(g!=null){
  sessions[g].values[i][j]=el.value;
  if(g==='4'&&j==='4')$('boxv4'+i+'_5').hidden=!num(el.value);
@@ -1977,13 +2088,9 @@ function calculate(){
  const [l,h,o,a,b,c]=state.values[i].map(num),s=Math.max(0,l*h-o);
  $('r'+cat+i).textContent='Surface nette · '+fmt(s)+' m²';
  if(o>l*h)warnings.push('La surface déduite dépasse la surface totale.');
- if(!s)continue;
  if(cat===2){
- if(a)besoin('peintureExt',s*def.facadeCouches/def.facadeRendement,'L');
- else besoin('enduitExt',s*def.enduitKgM2,'kg');
- if(b)besoin('lavage',1,'forfait');
- if(c)besoin('echaf',1,'forfait');
- }else if(cat===3){
+ facCalc(l,h,o,a,b,c,s);
+ }else if(!s)continue;else if(cat===3){
  besoin('carreau'+a,up(s*(b?def.margeDiagonale:def.margeDroite)/(a/100)**2));
  besoin('colle',s*def.colleKgM2,'kg');
  // Carreaux carrés, côté converti en mm.
@@ -2004,12 +2111,14 @@ function calculate(){
  }
  }
  for(const [id,{q,u}] of besoins)add(id,catalog[id].title,u==='pièce'?up(q):q,u,0);
- if(cat!==4)
+ if(cat!==4&&cat!==2)
  for(const input of $('plaster').querySelectorAll('input')){
  const id=input.dataset.item;
  if(input!==document.activeElement)input.value=state.supp[id]||'';
  add(id,catalog[id].title,num(state.supp[id]),'pièce',0);
  }
+ $('facExtra').hidden=true;
+ if(cat===2&&active(2))facExtra();
  $('warning').textContent=warnings.join(' ');
  $('demoPlan').hidden=!(active(0)&&sessions[0].example);
  renderLines();compare();
@@ -2063,6 +2172,124 @@ product('vis','Vis pour plaques','Pièce');
 product('bande','Bande à joint','Rouleau de 150 m',150);
 product('rebouchage','Enduit à joint en poudre','Sac de 25 kg',25);
 product('lissage','Enduit de finition en pâte','Seau de 25 kg',25);
+// Ravalement uniquement. Les coefficients reprennent les fiches de la page Hypothèses.
+// Aucun pourcentage de fissures ni aucune section de fissure ne sont présumés.
+const fac={gratte:28,taloche:def.enduitKgM2,anti:7,fix:7,gobetis:.30,pertes:1.10,
+ marge:1.05,sol:3,hausse:1,largeur:null,hauteur:null,options:new Set(),prix:{},libelles:{}};
+sessions[2].free=[];
+const facadePacks={};
+function gamme(id,title,unit,sizes){
+ facadePacks[id]=sizes.map((amount,k)=>{
+ const key=k?id+'_'+k:id;
+ product(key,title,unit+' '+fmt(amount)+' '+(unit==='Barre de'?'m':unit==='Sac de'||unit==='Seau de'?'kg':unit==='Cartouche de'?'ml':'L'),amount);
+ return key;
+ });
+}
+gamme('ravAnti','Traitement anti-mousse','Bidon de',[5,20]);
+gamme('ravReb','Enduit de rebouchage extérieur','Sac de',[5,2,15,25]);
+gamme('ravSouple','Enduit souple pour fissures','Cartouche de',[310]);
+product('ravBande','Bande d’armature','Rouleau 33 cm × 50 m',50);
+gamme('ravFix','Fixateur de fond','Bidon de',[5,20]);
+gamme('ravAcc','Primaire sur béton lisse','Seau de',[5,20]);
+gamme('ravGratte','Enduit gratté','Sac de',[25]);
+gamme('ravPeint','Peinture de façade','Pot de',[10,5,1]);
+gamme('ravAngle','Baguettes d’angle','Barre de',[3,2.5]);
+gamme('ravDepart','Profilés de départ','Barre de',[2.5,3]);
+gamme('ravGoutte','Larmiers des ouvertures','Barre de',[2.5]);
+gamme('ravArret','Profilés d’arrêt en haut de mur','Barre de',[2.5,3]);
+product('ravSol','Bâche de protection du sol','Rouleau 3 × 25 m',75);
+product('ravFilm','Film de protection des ouvertures','Rouleau 3 × 25 m',75);
+product('ravRuban','Ruban de masquage','Rouleau de 50 m',50);
+const facOptions=[['net','Nettoyage'],['fiss','Réparation des fissures'],['prof','Baguettes et profilés'],['ech','Échafaudage']];
+function facChoices(){
+ return `<fieldset class="facOpts"><legend>Options du chantier</legend><div class="choices">${facOptions.map(([id,n])=>`<label class="pick"><input type="checkbox" data-fopt="${id}" ${fac.options.has(id)?'checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>`;
+}
+function facCalc(l,h,o,n,angles,f,s){
+ const yes=id=>fac.options.has(id),paint=f===2;
+ const title=['Enduit taloché','Enduit gratté','Peinture de façade'][f];
+ const projection=n&&o?Math.sqrt(o/n):0;
+ // Approximation géométrique si les dimensions moyennes n’ont pas été mesurées.
+ const w=fac.largeur||projection,y=fac.hauteur||projection;
+ const approx='Dimensions moyennes · à vérifier';
+ const gross=l*h,scaffold=l*(h+fac.hausse);
+ $('r20').textContent=fmt(s)+' m² nets · '+fmt(gross)+' m² bruts'+(yes('ech')?' · '+fmt(+scaffold.toFixed(3))+' m² d’échafaudage estimés':'');
+ const invalid=!l||!h||s<=0||![n,angles].every(Number.isInteger);
+ $('v20_2').setCustomValidity(o>=gross&&gross?'Les ouvertures doivent être inférieures à la surface brute.':'');
+ $('v20_0').setCustomValidity(!l?'Indiquez une longueur positive.':'');
+ $('v20_1').setCustomValidity(!h?'Indiquez une hauteur positive.':'');
+ if(invalid){warnings.push('Vérifiez les dimensions et le nombre d’ouvertures et d’angles.');return}
+ if((o>0)!==(n>0))warnings.push('Vérifiez le nombre et la surface des ouvertures.');
+ if(o&&n&&(!fac.largeur||!fac.hauteur))warnings.push('Ouvertures assimilées à des carrés de même surface. Vérifiez les longueurs de masquage et de larmiers.');
+ if(yes('fiss'))warnings.push('Réparations à confirmer après diagnostic des fissures.');
+ if(!paint)warnings.push('Consommation sur maçonnerie compatible. Vérifiez l’état du fond avant application.');
+ function put(id,qty,unit,remark='',label=catalog[id]?.title,service=false,editable=false){
+ if(qty!==null&&qty<=0)return;
+ const m={id,qty:qty===null?0:+qty.toFixed(7),unknown:qty===null,label,unit,service,remark,editable,facade:true};
+ state.available.set(id,m);
+ if(!state.removed.has(id))materials.push(m);
+ }
+ function job(id,name,q,u,remark='',editable=false){put(id,q,u,remark,name,true,editable)}
+ if(yes('net'))put('ravAnti',s/fac.anti,'L','Si présence de mousses ou d’algues');
+ if(yes('fiss')){
+ put('ravReb',null,'kg','Selon les défauts à combler');
+ put('ravSouple',null,'ml','Selon le traitement retenu');
+ put('ravBande',null,'m','Selon le système de réparation');
+ }
+ if(paint){
+ put('ravFix',s/fac.fix,'L','Retirez si la peinture sert d’impression');
+ put('ravPeint',s*def.facadeCouches/def.facadeRendement*fac.pertes,'L','Deux couches, marge de 10 % incluse');
+ }else{
+ if(yes('acc'))put('ravAcc',s*fac.gobetis,'kg','Béton lisse uniquement · vérifiez la surface concernée');
+ put(f?'ravGratte':'enduitExt',s*(f?fac.gratte:fac.taloche),'kg','Maçonnerie · sac de 25 kg',title);
+ }
+ if(yes('prof')){
+ const bar=(id,len,note='')=>put(id,len===null?null:len*fac.marge,'m',note);
+ bar('ravAngle',angles*h);
+ bar('ravDepart',l,'Selon le pied de façade');
+ if(o||n)bar('ravGoutte',n&&w?n*w:null,approx);
+ if(yes('rive'))bar('ravArret',l);
+ if(yes('joint'))put('ravJoint',null,'m','Longueur et référence selon le plan','Joint de fractionnement');
+ }
+ put('ravSol',l*fac.sol,'m²','Bande de 3 m au sol');
+ if(o)put('ravFilm',o,'m²','Découpes à vérifier');
+ if(o||n)put('ravRuban',n&&w&&y?2*n*(w+y):null,'m',approx);
+ if(yes('net'))job('moNet','Nettoyage de façade',s,'m²');
+ job('moPrep','Préparation des supports',s,'m²');
+ if(yes('fiss'))job('moFiss','Réparation des fissures',null,'m');
+ job('moFin'+f,'Application · '+title,s,'m²');
+ if(yes('prof')){
+ const bars=['ravAngle','ravDepart','ravGoutte','ravArret'].map(id=>state.available.get(id)).filter(Boolean);
+ job('moPose','Pose des profilés',bars.some(m=>m.unknown)?null:bars.reduce((sum,m)=>sum+m.qty,0)/fac.marge,'m','Hors chutes et fractionnement. Ajustez selon la pose réelle.');
+ }
+ if(yes('ech')){
+ job('moLoc','Location d’échafaudage',scaffold,'m²','Prix pour la durée prévue. Ajustez selon le contrat.',true);
+ job('moMon','Montage de l’échafaudage',1,'forfait','Retirez si compris dans la location',true);
+ job('moDem','Démontage de l’échafaudage',1,'forfait','Retirez si compris dans la location',true);
+ }
+}
+product('ravJoint','Joint de fractionnement','m');
+function facExtra(){
+ const f=num(state.values[0][5]);
+ const extra=[...(f!==2?[['acc','Primaire sur béton lisse']]:[]),...(fac.options.has('prof')?[['rive','Arrêt en haut du mur'],['joint','Joint de fractionnement']]:[])];
+ $('facExtra').hidden=false;
+ $('facExtra').innerHTML=`<strong>Fournitures et prestations</strong><p>Modifiez les quantités à commander. Retirez les postes inutiles avec la croix. Les prestations restent au devis quand vous changez de magasin.</p>${extra.length?'<div class="facAdd">'+extra.map(([id,label])=>`<button type="button" aria-pressed="${fac.options.has(id)}" data-optfac="${id}">${fac.options.has(id)?'− ':'+ '}${label}</button>`).join('')+'</div>':''}`;
+}
+$('facExtra').onclick=e=>{
+ const id=e.target.dataset.optfac;if(!id)return;
+ fac.options[fac.options.has(id)?'delete':'add'](id);calculate();
+ $('facExtra').querySelector('[data-optfac="'+id+'"]').focus();
+};
+$('facDims').onsubmit=e=>{
+ e.preventDefault();
+ const a=$('facW'),b=$('facH');
+ if([a,b].some(el=>el.value&&(!valid(el.value)||num(el.value)<=0))||!!a.value!==!!b.value){
+ $('facMsg').textContent='Saisissez deux dimensions positives ou effacez les deux valeurs.';return;
+ }
+ fac.largeur=num(a.value)||null;fac.hauteur=num(b.value)||null;
+ $('facMsg').textContent=fac.largeur?'Dimensions appliquées pour cet onglet.':'Estimation géométrique rétablie.';
+};
+
+
 const ids=Object.keys(catalog),codes=Object.keys(stores),storageKey='combien.tarifs.v1';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const opts=(a,v)=>a.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${esc(n)}</option>`).join('');
@@ -2236,31 +2463,53 @@ $('importFile').onchange=async e=>{
 };
 const storeNow=()=>state.supplier||'PP';
 function formats(m){
+ if(facadePacks[m.id])return facadePacks[m.id];
  if(['sable','gravier','herisson'].includes(m.id))return (m.id==='gravier'?['gravier','g620']:[m.id]).flatMap(b=>[b,b+'V',b+'T']);
  if(m.id==='film')return ['film','film66'];
  if(['murs','plafond','sous','finition'].includes(m.id))return [m.id+state.pot];
  return catalog[m.id+'P']?[m.id,m.id+'P']:[m.id];
 }
-function pack(m){
- const options=formats(m),id=options.includes(state.formats[m.id])?state.formats[m.id]:options[0],x=catalog[id];
- const ton=id.endsWith('T'),density=decimal(def.densite),rho=ton?num(density):1,bulk=ton||id.endsWith('V')||['beton','eau'].includes(id)||id.startsWith('isolant');
- const calculated=up(m.qty*rho/x.amount,bulk?.001:1);
- const manual=Object.hasOwn(state.overrides,id),qty=manual?state.overrides[id]:calculated;
- return {...m,options,id,x,ton,density,qty,manual,calculated,bulk,unit:x.format,rest:+((qty*x.amount/rho)-m.qty).toFixed(5),need:m.qty,baseUnit:m.unit};
+// Le calcul initial reste distinct de la commande et du besoin avant conditionnement.
+// Un identifiant de format évite de reporter des pièces sur des palettes.
+function orderQty(id,base){
+ const manual=Object.hasOwn(state.overrides,id);
+ const auto=base===''?'':state.margin?up(base*(100+state.margin)/100):base;
+ return {manual,calculated:base,auto,qty:manual?state.overrides[id]:auto};
 }
+function pack(m){
+ if(m.service){
+ const id=m.id,u=m.unit,unit=fac.libelles[id]?.unit??u;
+ return {...m,label:fac.libelles[id]?.label??m.label,options:[id],bulk:!/^forfaits?$/i.test(unit),...orderQty(id,m.unknown?'':up(m.qty,.001)),need:m.qty,baseUnit:u,rest:0,unit};
+ }
+ const options=formats(m),id=options.includes(state.formats[m.id])?state.formats[m.id]:options[0],x=catalog[id];
+ const ton=id.endsWith('T'),density=decimal(def.densite),rho=ton?num(density):1,bulk=id==="ravJoint"||ton||id.endsWith('V')||['beton','eau'].includes(id)||id.startsWith('isolant')||['m²','m³','t','tonne','m','L'].includes(x.format);
+ const order=orderQty(id,m.unknown?'':up(m.qty*rho/x.amount,bulk?.001:1));
+ return {...m,options,id,x,ton,density,bulk,...order,unit:x.format,rest:+((order.qty*x.amount/rho)-m.qty).toFixed(6),need:m.qty,baseUnit:m.unit};
+}
+function deliveryLine(s,price){
+ const id='delivery-'+s;
+ return {id,delivery:true,label:'Livraison – '+stores[s],qty:state.overrides[id]??1,manual:Object.hasOwn(state.overrides,id),calculated:1,auto:1,unit:'Forfait',price:decimal(price)};
+}
+
 function basket(s){
  let pro=0,pub=0,subtotal=0,missing=[],rebated=0;
  const items=materials.map(m=>{
- const r=pack(m),t=tariff(s,r.id);
- if(t.value==null)missing.push(r.x.title+' · '+r.unit);
+ const r=pack(m);
+ if(m.service)return {...r,price:fac.prix[m.id]??''};
+ const t=tariff(s,r.id);
+ if(r.qty===0)return {...r,...t,price:t.value==null?'':decimal(t.value)};
+ if(t.value==null||r.qty==='')missing.push((r.facade?r.label:r.x.title)+' · '+r.unit);
  else{if(t.mine)pro++;else{pub++;if(t.discount)rebated++}subtotal+=round(r.qty*t.value)}
  return {...r,...t,price:t.value==null?'':decimal(t.value)};
  });
  subtotal=round(subtotal);
- const {shipping,threshold}=db.settings[s],free=threshold!==''&&subtotal>=num(threshold),fee=free||!items.length?0:num(shipping);
- const expiredDates=[...new Set(items.filter(r=>!r.mine&&r.p&&publicState(r.p.date)==='expired').map(r=>r.p.date))];
+ const {shipping,threshold}=db.settings[s],free=threshold!==''&&subtotal>=num(threshold);
+ const ship=deliveryLine(s,num(shipping));
+ const delivery=!free&&items.some(r=>!r.service&&r.qty!==0)&&num(shipping)>0&&!state.removed.has(ship.id)?ship:null;
+ const fee=delivery?round(num(shipping)*ship.qty):0;
+ const expiredDates=[...new Set(items.filter(r=>r.qty!==0&&!r.mine&&r.p&&publicState(r.p.date)==='expired').map(r=>r.p.date))];
  const eligible=!missing.length&&!expiredDates.length;
- return {s,items,missing,expiredDates,eligible,subtotal,fee,free,pro,pub,rebated,total:round(subtotal+fee),threshold,shipping};
+ return {s,items,delivery,missing,expiredDates,eligible,subtotal,fee,free,pro,pub,rebated,total:round(subtotal+fee),threshold,shipping};
 }
 // Les fichiers du projet sont chargés uniquement depuis le dossier voisin.
 const shopFiles={PP:'point-p.svg',TC:'tecnomat.png',BG:'bigmat.png',BD:'baudry.svg',PU:'pum.png',EM:'eco-materiaux-routiers.png'};
@@ -2404,10 +2653,10 @@ $('shopList').onchange=async e=>{
  }catch(error){if(version===item.revision)shopMessage(s,error.message,true)}
 };
 function compare(){
- if($('lines').querySelector('[data-qty]:invalid')){$('vendors').textContent='Corrigez la quantité signalée pour comparer les magasins.';return}
+ if($('lines').querySelector('[data-qty]:invalid:not([data-job])')){$('vendors').textContent='Corrigez la quantité signalée pour comparer les magasins.';return}
  const list=codes.map(basket).sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.missing.length-b.missing.length||a.total-b.total);
  const complete=list.filter(v=>v.eligible);
- $('vendors').innerHTML=materials.length?list.map(v=>{
+ $('vendors').innerHTML=rows.some(r=>!r.service&&!r.delivery&&r.qty!==0)?list.map(v=>{
  const best=complete.length>1&&v.eligible&&v.total===complete[0].total;
  return `<div class="vendor ${best?'best':''}">${shopMark(v.s)}<section><strong>${stores[v.s]}</strong>${best?'<span class="badge">Le moins cher</span>':''}${v.expiredDates.length?'<small class="expired excluded">Hors classement · prix publics périmés du '+v.expiredDates.map(fr).join(', ')+'</small>':''}<small>${v.pub} prix publics · ${v.pro} prix pro${v.rebated?' · remise de '+fmt(db.settings[v.s].discount)+' % appliquée':''}</small><small class="muted">${v.free?'Franco atteint':v.fee?'Livraison '+money(v.fee):'Retrait sans frais'}${v.threshold!==''?' · franco dès '+money(v.threshold):''}</small>${v.missing.length?'<small class="bad">À renseigner · '+v.missing.join(' / ')+'</small>':''}</section><span class="price">${v.missing.length?'Incomplet':money(v.total)+' HT'}</span><button data-code="${v.s}">Appliquer ce magasin au devis</button></div>`;
  }).join(''):'Aucun matériau à comparer.';
@@ -2419,6 +2668,7 @@ function applyStore(s){
 $('vendors').onclick=e=>{if(e.target.dataset.code)applyStore(e.target.dataset.code)};
 $('chosenShop').onchange=e=>applyStore(e.target.value);
 function hint(s,r){
+ if(r.service)return '<small>Prix du chantier</small>';
  if(r.delivery)return '';
  const {mine,p,discount}=tariff(s,r.id);
  return mine?'<small class="personal">Mon prix</small>'+age(mine.date):p?`<small>Prix public${discount?' · remise de '+fmt(discount)+' % appliquée':''}</small>${publicBadge(p.date)}`:'<small class="aging">À renseigner</small>';
@@ -2439,7 +2689,7 @@ function refreshRemoved(){
  if(!n)list.open=false;
  $('removedTitle').textContent='Lignes retirées ('+n+')';
  $('removedList').innerHTML=Array.from(state.removed,([id,entry])=>{
- const inactive=!entry.free&&!state.available.has(id);
+ const inactive=!entry.free&&!id.startsWith('delivery-')&&!state.available.has(id);
  return `<div class="removedItem"><div>${esc(entry.label)}${inactive?'<small class="muted">Hors des travaux ou mesures actuels. Une fois remis, ce produit reviendra dès qu’il sera nécessaire.</small>':''}</div><button type="button" data-restore="${id}" aria-label="Remettre ${esc(entry.label)} dans le devis">Remettre</button></div>`;
  }).join('');
 }
@@ -2465,7 +2715,7 @@ function removeLine(e){
  const isFree=btn.closest('tbody')===$('extras');
  const pos=btn.closest('tr').sectionRowIndex;
  const free=isFree?state.free.splice(pos,1)[0]:null;
- const label=isFree?freeName(free):lineName(state.available.get(id));
+ const label=isFree?freeName(free):lineName(rows[pos]);
  state.removed.set(id,{label,free});
  if(free){freeRows();refreshRemoved();update()}else reprice();
  hideUndo();undoId=id;
@@ -2508,30 +2758,109 @@ $('restoreAll').onclick=()=>restore();
 $('removedList').onclick=e=>{if(e.target.dataset.restore)restore(e.target.dataset.restore)};
 
 function proof(r){
+ if(r.unknown)return r.manual?'Quantité saisie · surplus non déterminable':'À vérifier · quantité à renseigner';
+ if(r.service)return 'Base · '+fmt(+r.need.toFixed(3))+' '+r.baseUnit;
+
  const unit=n=>Math.abs(n)>=2&&['pièce','sac','forfait','barre','panneau'].includes(r.baseUnit)?r.baseUnit+'s':r.baseUnit;
- return 'Besoin · '+fmt(r.need)+' '+unit(r.need)+(r.rest<0?' · manque ':' · reste ')+fmt(Math.abs(r.rest))+' '+unit(r.rest);
+ return 'Besoin : '+fmt(r.need)+' '+unit(r.need)+(r.rest<0?' · manque ':' · reste ')+fmt(Math.abs(r.rest))+' '+unit(r.rest);
+}
+function orderUnit(r,n){
+ const u=r.unit.split(' ')[0].toLowerCase();
+ if(r.unit==='Vrac à la tonne')return n>=2?'tonnes':'tonne';
+ if(r.unit==='Vrac au m³')return 'm³';
+ if(u==='big')return n>=2?'big bags':'big bag';
+ if(u==='panneau')return n>=2?'panneaux':'panneau';
+ if(u==='rouleau'||u==='seau')return u+(n>=2?'x':'');
+ if(['pot','barre','sac','bidon','plaque','palette','cartouche','pièce','forfait','litre'].includes(u))return u+(n>=2?'s':'');
+ return r.unit;
+}
+function qtyNote(r){
+ if(r.qty==='')return 'Quantité à renseigner.';
+ if(r.qty===0)return 'Quantité nulle. Vous pouvez retirer cette ligne avec la croix.';
+ if(r.unknown)return '';
+ const d=+(r.qty-r.calculated).toFixed(6);
+ if(d<0)return 'Inférieur au besoin calculé ('+fmt(r.calculated)+'). '+(r.service||r.delivery?'Vérifiez la prestation.':'Risque de manquer de matériaux.');
+ return d>0?'Marge ajoutée : +'+fmt(d):'';
+}
+function steps(label,input){
+ return `<div class="qSteps"><button type="button" data-step="-1" aria-label="Diminuer de 1 · ${esc(label)}">−</button>${input}<button type="button" data-step="1" aria-label="Augmenter de 1 · ${esc(label)}">+</button></div>`;
 }
 function quantity(r,i){
- if(r.delivery)return fmt(r.qty);
- return `<input data-qty="${i}" value="${decimal(+r.qty.toFixed(6))}" aria-label="Quantité à commander pour ${esc(r.label)}" ${numeric(!r.bulk)}><div class="manual" ${r.manual?'':'hidden'}><small><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg> Modifié</small><button type="button" data-reset="${i}" aria-label="Revenir à la valeur calculée pour ${esc(r.label)}">Revenir au calcul</button></div><small role="status"></small>`;
+ const title='Quantité de '+r.label+', en '+orderUnit(r,2);
+ const field=`<input data-qty="${i}" ${r.service?'data-job="1"':''} value="${r.qty===''?'':decimal(+r.qty.toFixed(6))}" aria-label="${esc(title)}" placeholder="Saisir" ${numeric(!r.bulk)} role="spinbutton" aria-valuemin="0" ${r.qty===''?'':'aria-valuenow="'+(+r.qty.toFixed(6))+'"'}>`;
+ const ref=r.unknown?'Sans calcul automatique':'Calculé : '+fmt(r.calculated)+' '+esc(orderUnit(r,r.calculated));
+ return steps(title,field)+`<small class="qBase">${ref}</small><div class="manual" ${r.manual&&!r.unknown?'':'hidden'}><div class="qMeta"><span class="qTag"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg> Modifié</span><small class="muted">Calcul actuel : ${r.unknown?'—':fmt(r.calculated)}</small></div><button type="button" data-reset="${i}" aria-label="Revenir au calcul pour ${esc(r.label)}">Revenir au calcul</button></div><small class="qNote" data-short="${r.qty!==''&&r.qty<r.calculated}" role="status" aria-live="polite">${qtyNote(r)}</small>`;
 }
-$('lines').addEventListener('click',e=>{
+function resetKeys(){
+ return rows.filter(r=>r.manual&&!r.unknown).map(r=>r.id);
+}
+function refreshQtyTools(){
+ const count=resetKeys().length;
+ $('marginChoice').value=state.margin;
+ $('resetQty').disabled=!count;
+ $('qCount').textContent=count?' ('+count+')':'';
+ $('marginHelp').textContent=state.margin?'Marge de '+state.margin+' % appliquée aux lignes automatiques, arrondies à l’unité supérieure. Les corrections, les lignes libres et la livraison restent inchangées.':'La marge ne modifie ni vos corrections, ni les lignes libres, ni la livraison.';
+}
+$('marginChoice').onchange=e=>{
+ state.margin=+e.target.value;
+ $('confirmation').textContent='';renderLines();compare();
+};
+$('resetQty').onclick=()=>{
+ const count=resetKeys().length;
+ $('resetDesc').textContent=(count===1?'1 ligne modifiée reprendra sa quantité calculée.':count+' lignes modifiées reprendront leurs quantités calculées.')+(state.margin?' La marge de '+state.margin+' % restera appliquée.':'')+' Les lignes libres, retirées ou sans calcul seront conservées.';
+ $('resetDialog').showModal();
+};
+$('applyReset').onclick=()=>{
+ for(const id of resetKeys())delete state.overrides[id];
+ $('resetDialog').close();$('confirmation').textContent='';
+ renderLines();compare();$('marginChoice').focus({preventScroll:true});
+};
+function shift(el,delta){
+ const next=Math.max(0,+(num(el.value)+delta).toFixed(6));
+ el.value=decimal(next);el.dispatchEvent(new Event('input',{bubbles:true}));
+}
+for(const body of [$('lines'),$('extras')]){
+ body.addEventListener('keydown',e=>{
+ if(e.target.matches('[data-qty],[data-key="qty"]')&&['ArrowUp','ArrowDown'].includes(e.key)){
+ e.preventDefault();shift(e.target,e.key==='ArrowUp'?1:-1);
+ }
+ });
+ body.addEventListener('click',e=>{
+ const step=e.target.closest('[data-step]');
+ if(step){shift(step.parentElement.querySelector('input'),+step.dataset.step);return}
  const btn=e.target.closest('[data-reset]');if(!btn)return;
  const i=btn.dataset.reset;
- delete state.overrides[rows[i].id];renderLines();compare();
- $('lines').querySelector('[data-qty="'+i+'"]').focus();
-});
+ delete state.overrides[rows[i].id];$('confirmation').textContent='';renderLines();compare();
+ $('lines').querySelector('[data-qty="'+i+'"]').focus({preventScroll:true});
+ });
+}
 function changeQty(el,i){
  const r=rows[i],tr=el.closest('tr'),value=num(el.value);
- const ok=valid(el.value,1e12)&&value>0&&(r.bulk||/^\d+$/.test(el.value));
- const msg=ok?'':r.bulk?'Quantité positive requise.':'Nombre entier positif requis.';
- el.setCustomValidity(msg);el.nextElementSibling.nextElementSibling.textContent=msg;
- if(ok)state.overrides[r.id]=value;
- Object.assign(r,pack(materials[i]));
- tr.querySelector('.proof').textContent=proof(r);
- tr.querySelector('.manual').hidden=!r.manual&&ok;
+ const ok=valid(el.value,1e12)&&(r.bulk||/^\d+$/.test(el.value));
+ const msg=ok?'':r.bulk?'Nombre positif ou nul requis.':'Nombre entier positif ou nul requis.';
+ el.setCustomValidity(msg);
+ if(ok){
+ el.setAttribute('aria-valuenow',value);
+ state.overrides[r.id]=value;
+ Object.assign(r,r.delivery?deliveryLine(storeNow(),num(r.price)):pack(materials[i]));
+ if(!r.delivery)tr.querySelector('.proof').textContent=proof(r);
+ }else el.removeAttribute('aria-valuenow');
+ const notice=tr.querySelector('.qNote');
+ notice.textContent=msg||qtyNote(r);
+ notice.dataset.short=String(!ok||r.qty<r.calculated);
+ tr.querySelector('.manual').hidden=r.unknown||(!r.manual&&ok);
  $('confirmation').textContent='';
  syncFee();update();compare();
+}
+function feeRow(r,i){
+ return `<tr><td>${esc(r.label)}</td><td data-label="À commander">${quantity(r,i)}</td><td data-label="Format">Forfait</td><td data-label="Prix HT">${money(num(r.price))}</td><td data-label="Total HT"></td><td>${removeButton(r.id,r.label)}</td></tr>`;
+}
+
+function designation(r,i){
+ if(!r.facade)return esc(r.label);
+ const tag=r.service?'<span class="facService">Prestation</span>':'';
+ const name=r.editable?`<input data-fname="${i}" aria-label="Libellé de la prestation ${i+1}" maxlength="90" value="${esc(r.label)}" required>`:esc(r.label);
+ return tag+name+(r.remark?'<small class="facRemark">'+esc(r.remark)+'</small>':'');
 }
 function renderLines(reuse=false){
  // Garder les champs saisis et les détails ouverts des autres matériaux.
@@ -2543,16 +2872,16 @@ function renderLines(reuse=false){
  refreshRemoved();
  const s=storeNow(),b=basket(s);$('chosenShop').value=s;
  rows=b.items;
- if(b.fee&&rows.length)rows.push({delivery:true,label:'Livraison – '+stores[s],qty:1,unit:'Forfait',price:decimal(b.fee)});
- const markup=rows.map((r,i)=>`<tr><td>${esc(r.label)}${r.delivery?'':`
+ if(b.delivery)rows.push(b.delivery);
+ const markup=rows.map((r,i)=>r.delivery?feeRow(r,i):`<tr><td>${designation(r,i)}${r.delivery?'':`
  ${r.options.length>1?`<label><small>Format de vente</small><select data-pack="${i}">${opts(r.options.map(id=>[id,(id.startsWith('g620')?'6/20 · ':id.startsWith('gravier')?'4/14 · ':'')+catalog[id].format]),r.id)}</select></label>`:''}
  <small class="muted proof">${proof(r)}</small>
- ${r.p?`<details><summary>Source et tarif</summary>${publicInfo(s,r.id)}</details>`:''}`}</td><td data-label="À commander">${quantity(r,i)}</td><td data-label="Format">${r.unit}</td><td data-label="Prix HT">${r.delivery?money(num(r.price)):`<input inputmode="decimal" maxlength="15" aria-label="Mon prix HT de ${esc(r.label)}" placeholder="À renseigner" value="${r.price}" data-index="${i}"><div>${hint(s,r)}</div>`}</td><td data-label="Total HT"></td><td>${r.delivery?'':removeButton(materials[i].id,lineName(materials[i]))}</td></tr>`).join('');
+ ${r.p?`<details><summary>Source et tarif</summary>${publicInfo(s,r.id)}</details>`:''}`}</td><td data-label="À commander">${quantity(r,i)}</td><td data-label="Format">${r.editable?`<input data-funit="${i}" maxlength="18" aria-label="Unité de la prestation ${i+1}" value="${esc(r.unit)}" required>`:esc(r.unit)}</td><td data-label="Prix HT">${r.delivery?money(num(r.price)):`<input inputmode="decimal" maxlength="15" aria-label="Mon prix HT de ${esc(r.label)}" placeholder="À renseigner" value="${r.price}" data-index="${i}"><div>${hint(s,r)}</div>`}</td><td data-label="Total HT"></td><td>${r.delivery?'':removeButton(materials[i].id,lineName(materials[i]))}</td></tr>`).join('');
  const body=$('lines');
  body.innerHTML=markup;
  if(reuse)materials.forEach((m,i)=>{
  const tr=previous.get(m.id);if(!tr)return;
- for(const attr of ['index','pack','qty','reset']){
+ for(const attr of ['index','pack','qty','reset','fname','funit']){
  const el=tr.querySelector('[data-'+attr+']');if(el)el.dataset[attr]=i;
  }
  const input=tr.querySelector('[data-index]');
@@ -2568,19 +2897,28 @@ $('lines').onchange=e=>{
 };
 function syncFee(){
  const b=basket(storeNow()),del=rows.at(-1)?.delivery;
- if(del&&!b.fee){rows.pop();$('lines').lastElementChild.remove()}
- if(!del&&b.fee){
- rows.push({delivery:true,label:'Livraison – '+stores[b.s],qty:1,unit:'Forfait',price:decimal(b.fee)});
- $('lines').insertAdjacentHTML('beforeend','<tr><td>Livraison – '+stores[b.s]+'</td><td>1</td><td>Forfait</td><td>'+money(b.fee)+'</td><td></td><td></td></tr>');
+ if(del&&!b.delivery){rows.pop();$('lines').lastElementChild.remove()}
+ if(!del&&b.delivery){
+ $('lines').insertAdjacentHTML('beforeend',feeRow(b.delivery,rows.length));
+ rows.push(b.delivery);
  }
 }
 $('lines').oninput=e=>{
  const el=e.target,{index:i,rho:j}=el.dataset;
+ if(el.dataset.fname!=null||el.dataset.funit!=null){
+ const r=rows[el.dataset.fname??el.dataset.funit],k=el.dataset.fname!=null?'label':'unit';
+ r[k]=el.value;fac.libelles[r.id]={label:r.label,unit:r.unit};
+ const tr=el.closest('tr'),field=tr.querySelector('[data-qty]');
+ field.setAttribute('aria-label','Quantité de '+r.label+', en '+r.unit);
+ tr.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-label',(b.dataset.step==='1'?'Augmenter':'Diminuer')+' de 1 · '+r.label));
+ tr.querySelector('.remove').setAttribute('aria-label','Retirer '+r.label+' du devis');return;
+ }
  if(el.dataset.qty!=null)return changeQty(el,+el.dataset.qty);
  if(i==null)return;
  const r=rows[i],s=storeNow();
  el.setCustomValidity(el.value&&!valid(el.value)?'Prix invalide.':'');
  if(!el.validity.valid){r.price='';el.nextElementSibling.textContent='Prix invalide';update();return}
+ if(r.service){fac.prix[r.id]=r.price=el.value;el.nextElementSibling.innerHTML=hint(s,r);update();return}
  edit(s,r.id,el.value);const t=tariff(s,r.id);r.price=t.value==null?'':decimal(t.value);
  el.placeholder=r.price||'À renseigner';el.nextElementSibling.innerHTML=hint(s,r);
  syncFee();update();compare();$('confirmation').textContent='';
@@ -2589,29 +2927,43 @@ $('lines').addEventListener('focusout',e=>{const i=e.target.dataset.index;if(i!=
 function freeRows(){
  $('extras').innerHTML=state.free.map((r,i)=>`<tr class="extra">${['Libellé','Quantité','Unité','Prix unitaire HT'].map((label,j)=>`<td data-label="${label}"><input aria-label="${label} de la ligne libre ${i+1}" data-key="${['label','qty','unit','price'][j]}" ${j%2?numeric():'maxlength="'+(j?18:120)+'"'}></td>`).join('')}<td data-label="Total HT"></td><td>${removeButton('free-'+r.order,freeName(r))}</td></tr>`).join('');
  $('extras').querySelectorAll('input').forEach(el=>el.value=state.free[el.closest('tr').sectionRowIndex][el.dataset.key]);
+ for(const tr of $('extras').rows){
+ const cell=tr.cells[1],label='Quantité de la ligne libre '+(tr.sectionRowIndex+1);
+ const input=cell.querySelector('input');cell.innerHTML=steps(label,'<span></span>');
+ cell.querySelector('span').replaceWith(input);
+ freeQtyLabel(tr);
+ }
+}
+function freeQtyLabel(tr){
+ const r=state.free[tr.sectionRowIndex];
+ const label='Quantité de '+(r.label||'la ligne libre '+(tr.sectionRowIndex+1))+(r.unit?', en '+r.unit:'');
+ tr.querySelector('[data-key="qty"]').setAttribute('aria-label',label);
+ tr.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-label',(b.dataset.step==='1'?'Augmenter':'Diminuer')+' de 1 · '+label));
+
 }
 $('extras').oninput=e=>{
  const tr=e.target.closest('tr'),r=state.free[tr.sectionRowIndex];
- r[e.target.dataset.key]=e.target.value;
+ r[e.target.dataset.key]=e.target.value;freeQtyLabel(tr);
  tr.querySelector('.remove').setAttribute('aria-label','Retirer '+freeName(r)+' du devis');
  update();
 };
-$('add').onclick=()=>{state.free.push({order:state.nextFree++,label:'',qty:'1',unit:'forfait',price:'0'});freeRows();update();$('extras').lastElementChild.querySelector('input').focus()};
+$('add').onclick=()=>{state.free.push({order:state.nextFree++,label:'',qty:'1',unit:'forfait',price:cat===2?'':'0'});freeRows();update();$('extras').lastElementChild.querySelector('input').focus()};
 $('vat').onchange=update;
 $('work').addEventListener('input',()=>$('statusPdf').textContent='');
 function update(){
+ refreshQtyTools();
  $('statusPdf').textContent='';
  let ht=0;
  for(const [id,data] of [['lines',rows],['extras',state.free]])data.forEach((r,i)=>{
- if(r.price===''){$(id).rows[i].cells[4].textContent='—';return}
+ if((r.price===''&&r.qty!==0)||(id==='lines'&&(r.qty===''||$(id).rows[i].querySelector('[data-qty]:invalid')))){$(id).rows[i].cells[4].textContent='—';return}
  r.total=round(num(r.qty)*num(r.price));ht+=r.total;$(id).rows[i].cells[4].textContent=money(r.total);
  });
  ht=round(ht);const rate=+$('vat').value,tax=round(ht*rate/100),ttc=round(ht+tax);
  totals={ht,rate,tax,ttc};
  if($('lines').querySelector('[data-qty]:invalid')){
- $('missing').textContent='Corrigez la quantité signalée.';for(const id of ['ht','tax','ttc','preview'])$(id).textContent='—';return;
+ $('missing').textContent=cat===2?'Renseignez les quantités manquantes ou retirez les postes inutiles.':'Corrigez la quantité signalée.';for(const id of ['ht','tax','ttc','preview'])$(id).textContent='—';return;
  }
- const absent=rows.filter(r=>r.price==='');
+ const absent=(cat===2?[...rows,...state.free]:rows).filter(r=>r.price===''&&r.qty!==0);
  $('missing').textContent=absent.length?'Devis incomplet · '+absent.length+' prix à renseigner. Complétez-les pour obtenir le total et le PDF.':'';
  $('preview').textContent=absent.length?'Incomplet':money(ttc);
  $('barLabel').textContent=warnings.length?'Estimation partielle TTC':'Total TTC';
@@ -2735,7 +3087,7 @@ $('download').onclick=async()=>{
  const status=$('statusPdf');status.classList.add('failed');
  const invalid=$('work').querySelector(':invalid');
  if(invalid){if(invalid.closest('details'))invalid.closest('details').open=true;status.textContent='Vérifiez les champs signalés avant de télécharger le devis.';invalid.reportValidity();return}
- if(rows.some(r=>r.price==='')||(!materials.length&&!state.free.length)){status.textContent='Complétez les prix et les quantités avant de télécharger le devis.';return}
+ if(rows.some(r=>r.price===''&&r.qty!==0)||(!materials.length&&!state.free.length)){status.textContent='Complétez les prix et les quantités avant de télécharger le devis.';return}
  try{
  let doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
  const clean=s=>String(s).replace(/[\u202f\u00a0]/g,' ').replace(/[^\x20-\xffœŒ€’‘“”–—…Ÿ]/g,' ');
@@ -2775,8 +3127,8 @@ $('download').onclick=async()=>{
  for(const line of doc.splitTextToSize(clean(str),178)){if(y>269){next();font(11,bold)}write(line,15,y);y+=5.5}y+=2;
  }
  paragraph('Devis – prix indicatifs'+(warnings.length?' – estimation partielle':''),true);
- paragraph(chosen().join(', '),true);
- if(materials.length)paragraph('Magasin : '+stores[storeNow()]);
+ paragraph(chosen().join(', ')+(cat===2?' – '+$('v20_5').selectedOptions[0].textContent:''),true);
+ if(materials.some(m=>!m.service))paragraph('Magasin : '+stores[storeNow()]);
  if(!$('demoPlan').hidden)paragraph('Plan fictif – quantités à confirmer avant commande.');
  for(const msg of warnings)paragraph(msg);
  paragraph('Entreprise : '+($('company').value||'—'));
@@ -2792,7 +3144,7 @@ $('download').onclick=async()=>{
  if(y>245)next();head();
  for(const r of [...rows,...state.free]){
  font(9);
- const cells=[(r.id==='g620'||r.id?.startsWith('g620')||r.id?.startsWith('gravier')||r.id?.startsWith('film')||r.id?.startsWith('sable'))?r.x.title:r.label||'Ligne libre',fmt(num(r.qty)),r.unit,euros(num(r.price)),money(r.total)].map((s,i)=>doc.splitTextToSize(clean(s),widths[i]));
+ const cells=[(r.id==='g620'||r.id?.startsWith('g620')||r.id?.startsWith('gravier')||r.id?.startsWith('film')||r.id?.startsWith('sable'))?r.x.title:r.label||'Ligne libre',fmt(num(r.qty)),r.unit,r.price===''?'—':euros(num(r.price)),money(r.total)].map((s,i)=>doc.splitTextToSize(clean(s),widths[i]));
  const height=4+4*Math.max(...cells.map(c=>c.length));
  if(y+height+(r===[...rows,...state.free].at(-1)?38:0)>274){next();head();font(9)}
  cells.forEach((lines,i)=>lines.forEach((line,k)=>write(line,pos[i],y+5.5+k*4,i===1||i>2)));
